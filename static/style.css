@@ -1,0 +1,623 @@
+/* ==========================================================================
+   Token system
+   Palette: đêm/night-vision indigo stage + warm amber (bàn tay, sự sống)
+   trên nền giấy ấm cho các khối nội dung — tránh mô-típ "SaaS card" đồng
+   phục và mô-típ cream+terracotta mặc định.
+   Type: Fraunces (chữ ký hiệu lớn, có cá tính) + IBM Plex Sans (giao diện)
+========================================================================== */
+:root {
+  --bg: #10162B;
+  --bg-soft: #171E38;
+  --paper: #FBF7EF;
+  --paper-dim: #F1EBDC;
+  --ink: #1C2340;
+  --ink-soft: #565f82;
+  --amber: #E8A33D;
+  --amber-deep: #C97B2E;
+  --teal: #3F9C87;
+  --teal-deep: #2C7566;
+  --brick: #C1483F;
+  --brick-deep: #9C372F;
+  --line: rgba(28, 35, 64, 0.12);
+  --line-dark: rgba(251, 247, 239, 0.14);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --shadow-deep: 0 24px 60px -30px rgba(8, 10, 24, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(232, 163, 61, 0.10), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(63, 156, 135, 0.12), transparent 46%);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--paper);
+  min-height: 100vh;
+}
+
+/* -------------------------------------------------------------------- */
+/* Header                                                                 */
+/* -------------------------------------------------------------------- */
+.topbar {
+  border-bottom: 1px solid var(--line-dark);
+  padding: 28px 6vw 24px;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 5px rgba(232, 163, 61, 0.18);
+  flex-shrink: 0;
+}
+.topbar h1 {
+  font-family: "Fraunces", serif;
+  font-weight: 560;
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  margin: 4px 0 0;
+  color: rgba(251, 247, 239, 0.62);
+  font-size: 14.5px;
+}
+
+.banner-warning {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  padding: 14px 6vw;
+  background: rgba(193, 72, 63, 0.16);
+  border: 1px solid rgba(193, 72, 63, 0.4);
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  margin-left: 6vw;
+  margin-right: 6vw;
+}
+.banner-warning code {
+  background: rgba(0,0,0,0.25);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+/* -------------------------------------------------------------------- */
+/* Layout                                                                 */
+/* -------------------------------------------------------------------- */
+.layout {
+  max-width: 96vw;
+  margin: 16px auto 36px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+}
+.work-area {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* -------------------------------------------------------------------- */
+/* Camera card — khung "viewfinder", tối, chiếm diện tích lớn màn hình   */
+/* -------------------------------------------------------------------- */
+.camera-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-deep);
+}
+.camera-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 62vh;
+  min-height: 480px;
+  max-height: 750px;
+  background: #05070f;
+  border: 1px solid var(--line-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.camera-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #05070f;
+  display: block;
+}
+.mode-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  backdrop-filter: blur(6px);
+}
+.mode-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.mode-stopped { background: rgba(255,255,255,0.1); color: #C7CCDE; }
+.mode-running { background: rgba(63, 156, 135, 0.22); color: #7CE0C4; }
+.mode-running::before { animation: pulse 1.4s ease-in-out infinite; }
+.mode-paused  { background: rgba(232, 163, 61, 0.22); color: #F4C579; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease, filter 0.12s ease;
+}
+.btn:active { transform: scale(0.96); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn:not(:disabled):hover { filter: brightness(1.08); }
+
+.btn-start  { background: var(--teal); color: #06251d; }
+.btn-start:not(:disabled):hover { background: var(--teal-deep); color: var(--paper); }
+.btn-pause  { background: transparent; border-color: rgba(251,247,239,0.35); color: var(--paper); }
+.btn-resume { background: var(--amber); color: #3a2200; }
+.btn-resume:not(:disabled):hover { background: var(--amber-deep); }
+.btn-stop   { background: var(--brick); color: var(--paper); }
+.btn-stop:not(:disabled):hover { background: var(--brick-deep); }
+
+/* -------------------------------------------------------------------- */
+/* Result card — 2 cột ngang dưới camera, tiết kiệm chiều dọc          */
+/* -------------------------------------------------------------------- */
+.result-card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-deep);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .result-card {
+    grid-template-columns: 1fr;
+  }
+}
+.result-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.result-card h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 560;
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.result-card h3 {
+  font-family: "Fraunces", serif;
+  font-weight: 560;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.result-display {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.result-letter {
+  font-family: "Fraunces", serif;
+  font-weight: 680;
+  font-size: 64px;
+  line-height: 1;
+  min-width: 80px;
+  text-align: center;
+  color: var(--amber-deep);
+}
+.result-meta { flex: 1; min-width: 0; }
+.result-category {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.confidence-bar-track {
+  height: 8px;
+  background: var(--paper-dim);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.confidence-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.confidence-label {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-family: "IBM Plex Mono", monospace;
+}
+.result-description {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.text-block {
+  border-top: none;
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 860px) {
+  .text-block {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 16px;
+  }
+}
+.text-output {
+  min-height: 52px;
+  background: var(--paper-dim);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  color: var(--ink);
+}
+  color: var(--ink);
+}
+.text-output:empty::before {
+  content: "chưa có ký tự nào";
+  color: var(--ink-soft);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+.text-controls { margin-top: 12px; }
+.btn-add       { background: var(--ink); color: var(--paper); }
+.btn-backspace { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-clear     { background: transparent; border-color: var(--line); color: var(--brick); }
+
+.info-block { border-top: 1px solid var(--line); padding-top: 20px; }
+.info-block ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.info-block li::marker { color: var(--amber-deep); }
+
+.footer {
+  text-align: center;
+  color: rgba(251, 247, 239, 0.4);
+  font-size: 13px;
+  padding-bottom: 40px;
+}
+
+/* Accessibility: focus states */
+button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-running::before { animation: none; }
+  .btn, .confidence-bar-fill { transition: none; }
+}
+
+/* ==========================================================================
+   BẢNG THAM KHẢO CỬ CHỈ MẪU (REFERENCE CARD)
+   ========================================================================== */
+.reference-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-deep);
+  position: sticky;
+  top: 16px;
+}
+
+.ref-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-dark);
+  margin-bottom: 14px;
+}
+
+.ref-title-group h3 {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.ref-sub {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.ref-tab-switcher {
+  display: flex;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+}
+
+.ref-tab {
+  background: transparent;
+  border: none;
+  color: rgba(251, 247, 239, 0.7);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ref-tab:hover {
+  color: #fff;
+}
+
+.ref-tab.active {
+  background: var(--amber);
+  color: #1a1306;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(232, 163, 61, 0.3);
+}
+
+.ref-hint {
+  font-size: 13.5px;
+  color: rgba(251, 247, 239, 0.75);
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+}
+
+.gesture-grid-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-height: 720px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Thanh cuộn mượt cho lưới */
+.gesture-grid-list::-webkit-scrollbar {
+  width: 6px;
+}
+.gesture-grid-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+.gesture-grid-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.gesture-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.gesture-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(232, 163, 61, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Trạng thái phát sáng khi được camera nhận diện */
+.gesture-card.active {
+  background: rgba(232, 163, 61, 0.25) !important;
+  border-color: #E8A33D !important;
+  box-shadow: 0 0 18px rgba(232, 163, 61, 0.85);
+  transform: scale(1.08);
+}
+
+.card-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-letter {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: "IBM Plex Mono", monospace;
+  color: #fff;
+  margin-top: 5px;
+}
+
+.gesture-card.active .card-letter {
+  color: #E8A33D;
+}
+
+/* Poster View */
+.chart-img-container {
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.chart-img-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.chart-img-container:hover img {
+  transform: scale(1.02);
+}
+
+.btn-zoom-chart {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-zoom-chart:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--amber);
+}
+
+/* Modal Popup xem phóng to */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(5, 7, 18, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-dialog {
+  background: var(--bg-soft);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  position: relative;
+  text-align: center;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--paper);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close-btn:hover {
+  color: var(--amber);
+}
+
+.modal-title {
+  font-family: "Fraunces", serif;
+  font-size: 24px;
+  margin: 0 0 16px;
+  color: var(--amber);
+}
+
+.modal-img-wrap {
+  width: 100%;
+  max-height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.modal-img-wrap img {
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.modal-desc {
+  font-size: 14.5px;
+  color: rgba(251, 247, 239, 0.8);
+  margin: 0;
+  line-height: 1.5;
+}
