@@ -4,6 +4,8 @@ Chương trình nhận diện ký hiệu tay theo Thông tư 17/2020/TT-BGDĐT (
 cái ngón tay + bảng chữ số), huấn luyện từ **ảnh chụp** và có **giao diện
 web** để demo trực tiếp.
 
+## Link dataset
+https://drive.google.com/drive/folders/1wnoyjP0geYeuWIBF6IoldUTtdTBGmvQu?usp=sharing
 ## Cấu trúc project
 
 ```
@@ -100,3 +102,6 @@ ví dụ: *"Đây là chữ cái 'A' trong Bảng chữ cái ngón tay theo Thô
   lại.
 - Luôn giữ nguyên hàm chuẩn hoá toạ độ trong `utils/feature_utils.py` đồng
   bộ giữa `train_model.py` và `app.py` — đây là 2 nơi duy nhất dùng đến nó.
+ 
+  
+  
